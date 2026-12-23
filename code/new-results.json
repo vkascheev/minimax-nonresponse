@@ -1,0 +1,26 @@
+{
+  "boundary": {
+    "cases": 10000,
+    "sharp_family_parity_checks": 1000,
+    "max_grid": [
+      "200/367",
+      200,
+      67
+    ],
+    "sharp_family_by_h": {
+      "2": "1/2",
+      "10": "7/13",
+      "100": "298/547",
+      "1000": "2998/5497",
+      "1000000": "2999998/5499997"
+    }
+  },
+  "transfer": {
+    "exact_source_games": 99,
+    "transfers": 1089,
+    "expansions": 96
+  },
+  "det": {
+    "labelled_pairs": 349524
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "coverage_lower": "2177276531399/2758021633735",
+  "coverage_upper": "2177276531399/2758021633735",
+  "exact": true,
+  "coverage_percent_approx": [
+    78.94341743978504,
+    78.94341743978504
+  ],
+  "goal": "19/20",
+  "max_individual_cap": "551604326747/46459608186880",
+  "max_individual_cap_percent_approx": 1.1872771817795287
+}

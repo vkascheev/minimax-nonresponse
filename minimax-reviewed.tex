@@ -1,0 +1,491 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172C43}
+\definecolor{teal}{HTML}{006862}
+\definecolor{mut}{HTML}{476276}
+\definecolor{tint}{HTML}{E9F5F2}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Exact minimax risk under dependent nonresponse at all rates},pdfauthor={Research draft for independent review}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}FINITE POPULATIONS\enspace /\enspace RESEARCH DRAFT}
+\fancyhead[R]{\sffamily\small\color{mut}22 DEC 2026}
+\fancyfoot[L]{\sffamily\small\color{mut}Dependent nonresponse\enspace /\enspace All-rate characterization}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[1]{\phantomsection\pdfbookmark[1]{#1}{p\thepage}{\sffamily\LARGE\bfseries\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\bx}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{tint}{\parbox{\dimexpr\linewidth-16pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\E}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sg}{\mathrm{sgn}}
+\newcommand{\proofstop}{\hfill$\square$}
+\raggedbottom\emergencystretch=2em
+\linespread{1.035}\begin{document}\color{ink}
+\pdfbookmark[1]{Model and finite formula}{model}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont\raggedright Exact minimax risk under dependent\\ nonresponse at all rates\par}
+{\color{mut}\small Extended working paper based on the \href{https://gist.github.com/vkascheev/81b0db54abb8d22290d2f3d5deea4092}{original research note}. AI-generated research draft for independent checking. No external review or claim of priority.\par}
+
+\lead{Abstract.} We characterize the worst-case probability of an inaccurate report by mixtures of indistinguishable totals and construct an optimal rule. We give an arithmetic criterion for equality in an interpolation bound and a sharp coverage threshold.\ifdefined\CoreOnly\else\ We also obtain a scaling limit and analyze grouped populations and deterministic rules.\fi
+
+\lead{Question.} A fixed $X\in\{0,1\}^N$ has total $K$. For each full vector $x$ a masking law $P_x$ may depend on $x$ and hide entries jointly, subject to $P_x(i\in M)\le\rho$ for each coordinate, $0\le\rho\le1$. The statistician sees the labelled mask and all visible values, and always returns a real number using private randomness. We seek
+\[
+ R=\inf_{\widehat K}\sup_{x,P_x}\pp\{|\widehat K-K|>\delta\},\qquad
+ h=\lfloor 2\delta\rfloor+1,\quad \delta\ge0.
+\]
+One report covers at most $h$ consecutive integer totals. Their midpoint suffices. If $h>N$ or $\rho=0$ the risk is zero. Hereafter $1\le h\le N$.
+
+\lead{Finite objects.} Let $\calS$ comprise the nonempty subsets of $\{0,\ldots,N\}$ whose consecutive elements differ by at least $h$. For $S\in\calS$ let $a=\min S$, $b=\max S$, $s_S=|S|$. Form an $N$-vector with coordinates $i=0,\ldots,N-1$,
+\[
+ B_i(S)=\ind_{i\in S}\{b-i-\rho(N-i)\}
+        +\ind_{N-i\in S}\{N-i-a-\rho(N-i)\}.
+\]
+Both terms count when $2i=N$. Reflected sets $N-S$ have the same column. Append a leading $1$ to each column and include the $N$ slack columns $(0,e_i)$ with size zero. From these finitely many columns select any square matrix $A$ of order $N+1$. Let $D=\det A$ and let $D_j$ denote the determinant after replacing column $j$ by $(1,0,\ldots,0)^T$. Use only $D\ne0$ and $D_j/D\ge0$ for every $j$. Write $s_j$ for the size attached to column $j$.
+
+\bx{\lead{Theorem 1.} For every allowed $N,h,\rho$ the exact answer is
+\[
+ \boxed{\displaystyle R=1-\frac1L,\qquad L=\max_{A}\frac{\sum_j s_jD_j}{D}.}
+\]
+The maximum is finite and uses only the data above. A maximizing mixture requires at most $N+1$ sets up to reflection. The determinant expression only uses finite comparisons and arithmetic. The number of candidate matrices can be large.}
+
+For fixed $N,h$ this is a continuous piecewise-rational function of $\rho$. The numerator and denominator degrees on each piece are at most $N$. Even $N=5,h=2$ gives seven distinct pieces with two irrational breakpoints. Pages 2--7 give the proof, explicit regimes and checks. Pages 8--10 derive the linear branch and the sharp $6/11$ bound.\ifdefined\CoreOnly\else\ Pages 11--17 develop scaling limits, group-specific caps and deterministic rules.\fi
+\newpage
+\sect{1. Why the formula is exact}
+Write $B$ for the matrix of set columns before appending the leading row. The finite program and a matching upper bound are
+\begin{align*}
+ L&=\max\Big\{\sum_S s_S y_S:\ y\ge0,\quad\sum_S y_S=1,\quad By\le0\Big\},\\
+ L&=\min\big\{\ell:\ u\in\RR^N_{\ge0},\quad s_S-u^TB(S)\le\ell\quad(S\in\calS)\big\}.
+\end{align*}
+The first feasible set is nonempty by a singleton and compact, with $1\le L\le\lfloor N/h\rfloor+1$. Equality and attainment follow by finite linear programming duality. Alternatively the pivots on page 3 give a direct construction. Adding slacks gives exactly the matrices on page 1. An optimum can use independent columns, since a linear dependence permits moving in a nondecreasing direction until a coefficient vanishes. Complete to a basis with zero coefficients if necessary. Cramer's rule gives the formula.
+
+\lead{A masking law forcing failure.} Fix optimal $y$. Draw $S$ with probability $s_S y_S/L$, reflect it with probability $1/2$, and draw $K$ uniformly in the resulting set. Use a uniformly random ordering of all labels, independent of $K$ given this set. Set the first $K$ bits in that ordering to one and the rest to zero. Mask positions $a+1,\ldots,b$ in that ordering, using the endpoints after reflection.
+
+At fixed total $i$, within each possible oriented set, the full vector is uniform among vectors of that total. Consequently the mixture weights conditional on a particular full vector depend only on its total. Each zero is hidden with probability $(b-i)/(N-i)$ and each one with probability $(i-a)/i$ within that component, omitting absent classes. After mixing, the zero bound is precisely $(By)_i\le0$ after clearing the common positive factor. The one bound is its reflection at $N-i$. On unsupported vectors reveal all entries. This defines admissible conditional laws for every full vector.
+
+Conditional on the oriented set and the entire ordering, all $s_S$ totals give identical observations. At most one can be estimated successfully by any given report. Averaging over this extra information bounds success by $\sum_S(s_S y_S/L)/s_S=1/L$. Worst-case failure is at least $1-1/L$.
+
+\lead{A rule attaining the bound.} Put $u_N=0$. If $z$ ones are observed and $t$ entries are hidden, write $I=[z,z+t]\cap\mathbb Z$. For $k\in I$ define
+\[
+ c_k=u_k\{z+t-k-\rho(N-k)\}+u_{N-k}\{k-z-\rho k\},\qquad
+ d_k=\frac{[1-c_k]_+}{L}.
+\]
+For any $S\in\calS$ inside $I$, discard its zero-demand terms. If anything remains, shrink $I$ to the new endpoints. Charges can only decrease because $u\ge0$. The sum of the shrunken charges is $u^TB(S')$ on the retained set $S'$. The dual inequality gives $\sum_{k\in S} d_k\le1$.
+\newpage
+\sect{2. Reports, exact arithmetic and complexity}
+\lead{Constructing one report.} Set $F_j=0$ for $j<z$. For $z\le j\le z+t$ compute
+\[
+ F_j=\max(F_{j-1},F_{j-h}+d_j).
+\]
+This is the largest sum over separated subsets of $[z,j]$, including the empty set. Hence $F_{z+t}\le1$. Put probability $F_j-F_{j-1}$ on the midpoint of $[j,\min(j+h-1,z+t)]$ and add leftover mass to the first window. At every possible $k$ the success probability is at least $F_k-F_{k-h}\ge d_k$. For each fixed full vector the marginal caps give $\E c_K\le0$ since the expected hidden zero and one counts are at most $\rho(N-K)$ and $\rho K$. Thus success is at least $\E d_K\ge1/L$. After the prices have been found, computing these report probabilities takes $O(t+1)$ arithmetic operations. This proves Theorem 1.\proofstop
+
+\lead{Weighted targets.} The same value holds for a known target $T(X)$ if the values on every $h$ consecutive totals have diameter at most $2\delta$, and every nested pair obtained by flipping at least $h$ zeros to ones differs in target by more than $2\delta$. The lower construction uses nested completions. For the upper bound return the midpoint of the compatible target range in each window. Positive additive weights only require checking the second condition for exactly $h$ flips. These are sufficient conditions. Arbitrary weights are outside this claim.
+
+\lead{Finding a violated inequality.} For fixed $a,b$, score each $k\in[a,b]$ by $1-c_k$ computed at $z=a,t=b-a$. Include both endpoints and maximize the sum on $[a+h,b-h]$ by the recurrence above with these signed scores and the empty set allowed. Handle singletons separately. For $b-a\ge h$ this finds the best set with those endpoints. Over all endpoints the cost is $O(N^3)$ arithmetic operations and $O(N)$ temporary space. This avoids listing the exponentially many sets.
+
+\lead{Finite pivot rule.} Begin with $\{0\}$ and all slacks, a feasible basis. For a current basis $A$ with rewards $s$, use $s^TA^{-1}=(\ell,u^T)$. Enter a slack for a negative price, or a set with $s_S-u^TB(S)>\ell$. If neither exists, the displayed primal and dual objectives agree. For an entering column $v$ set $w=A^{-1}v$. At least one $w_i>0$ by boundedness. Leave at the lexicographically smallest row $(A^{-1})_{i,*}/w_i$ among those indices.
+
+This is the ratio test with right side $(1,\epsilon,\ldots,\epsilon^N)^T$ for symbolic positive infinitesimal $\epsilon$. The initial basic vector is lexicographically positive. Rows of an invertible matrix are independent, so ratios never tie. Every pivot increases the perturbed objective strictly, precluding a repeated basis. Feasibility for the original problem follows by taking the constant term. There are finitely many bases. The implementation for rational $\rho$ clears denominators and pivots with integers. It uses $O(N^2)$ working entries. Neither the pivot count nor bit cost is claimed to be polynomial.
+\newpage
+\sect{3. When the simple bound is exact}
+Let $t=\rho N/h$, $j=\lfloor t\rfloor$ and $\theta=t-j$. Under the masking construction on page 2 let $J=|S|-1$ after size-biased sampling. The number of hidden entries is at least $hJ$ and has expectation at most $\rho N$. Also $1/L=\E[1/(1+J)]$. Linear interpolation of the strictly convex sequence $1/(1+i)$ on integer arguments gives the bound below.
+
+\bx{\lead{Theorem 2.} For $\rho>0$,
+\[
+ R\le 1-\frac{1-\theta}{j+1}-\frac{\theta}{j+2}.
+\]
+Equality holds precisely when $\theta/\rho$ is an integer and, if $j>0$, $(1-\theta)/\rho$ is also an integer. In particular when $t\ge1$, this is equivalent to $h\mid N$ and $1/\rho$ integral, by adding the two ratios and using $\theta/\rho=N/h-j/\rho$.}
+
+\lead{Necessity.} The interpolant is decreasing, with distinct slopes on successive segments. Equality forces $\E J=t$ and $J\in\{j,j+1\}$ almost surely. The mask has exactly $hJ$ entries and every set is an arithmetic progression of step $h$ (or a singleton). All marginal caps are saturated at every full vector of positive prior mass. Conditional on that vector $\E[J\mid X]=t$, so $J$ is independent of $K$, with probabilities $1-\theta,\theta$.
+
+Let $Y$ be the number of hidden ones. Conditional on $J=l$ and start $a$, we have $K=a+Y$ with $Y$ uniform on $0,h,\ldots,lh$. Define $G(z)=\E z^K$ and $U_l(z)=(1+z^h+\cdots+z^{lh})/(l+1)$. For each used $l$, independence gives $G=U_l\,\E[z^a\mid J=l]$. Computing $\E[Yz^K]$ this way and also from $\E[Y\mid K]=\rho K$ yields the identity
+\[
+ \frac{G'}{G}=\frac{1-\theta}{\rho}\frac{U_j'}{U_j}
+                 +\frac{\theta}{\rho}\frac{U_{j+1}'}{U_{j+1}}.
+\]
+Each nonconstant $U_l$ has only simple zeros. Consecutive factors have none in common, since $z^h$ would have order dividing both $l+1$ and $l+2$ while differing from one. At each such zero the corresponding coefficient must be a nonnegative integer, the multiplicity in $G$. The constant factor $U_0=1$ imposes no condition.
+
+\lead{Sufficiency.} Take $\theta/\rho$ independent uniform summands of type $j+1$ and, for $j>0$, $(1-\theta)/\rho$ of type $j$, each with generating polynomial $U_l$. Their maximal values sum to $N$. Their sum is $K$. Independently of their values, give each summand probability $\rho$ in a mutually exclusive draw, selecting none with any probability left. Conceal that summand by the random ordering construction with the others summing to $a$. Conditional on all summands, the mean hidden one and zero counts are $\rho K$ and $\rho(N-K)$. The uniform ordering gives the per-vector caps. Even knowing the selection, other summands and ordering, success is at most $1/(1+l)$, with $l=0$ for no selection. Averaging attains the bound.\proofstop
+\newpage
+\sect{4. An explicit high-rate branch}
+\bx{\lead{Theorem 3.} Suppose $N=mh$ with integer $m\ge2$. Set $q=m(1-\rho)$. For $0\le q\le1/(m-1)$,
+\[
+ R=1-\frac{1+q}{m+1+(m-1)q}.
+\]
+For $1/(m-1)<q<1$ the expression on the right is a strict upper bound.}
+
+\lead{Upper bound.} In the dual on page 2 take $u_0=1/[h(1+q)]$ and every other price zero. We need to bound $|S|-u^TB(S)$ by $L_0=m+1-2q/(1+q)$. If both $0$ and $N$ belong to $S$ the charge is $2q/(1+q)$ and $|S|\le m+1$. If neither belongs then $|S|\le m\le L_0$ for $q\le1$. If just one belongs, write $l=|S|\le m$. Its span is at least $(l-1)h$, so the dual score is at most
+\[
+ l-\frac{l-1-m+q}{1+q}=\frac{m+1+(l-1)q}{1+q}\le L_0.
+\]
+
+\lead{Matching mixture.} Put mass $(1-q)/(1+q)$ on $\{0,h,\ldots,mh\}$ and mass $q/(1+q)$ on each of the two sets obtained by deleting one endpoint. These are the $y$-weights before size biasing. Their mean size is $L_0$. At total zero, conditional on the total, the probability of deleting the right endpoint is $q$. Thus the expected number of visible zeros is $qh=(1-\rho)N$. Reflection handles total $N$.
+
+At each interior total $ih$ all three sets are available, with conditional probabilities equal to their $y$-weights. The mean numbers of visible ones and visible zeros are each $hq/(1+q)$. For $q>0$ the strongest constraint is therefore
+\[
+ \frac{hq}{1+q}\ge(1-\rho)(m-1)h
+ \quad\Longleftrightarrow\quad q\le\frac1{m-1}.
+\]
+The construction is also feasible at $q=0$.
+
+\lead{Strictness outside this branch.} For $0<q<1$, equality of dual scores is possible only for the full progression and the two one-endpoint deletions. A maximizing mixture achieving $L_0$ would have to use only these sets, and the price at zero forces the endpoint budget to be tight. After reflection symmetry the weights are forced to be exactly those just displayed. The interior constraint then excludes $q>1/(m-1)$.\proofstop
+
+\lead{Example.} For $N=2h$, Theorem 2 and Theorem 3 together give $R=\rho$ through $\rho=1/2$, then $R=2/(5-2\rho)$ up to $\rho=1$. In particular the transition is continuous. For $N=3h$ the last branch begins at $\rho=5/6$.
+
+\begingroup\small\lead{Saturation for general $N$.} Write $N=mh+s$, $0\le s<h$, $m\ge1$. The value reaches $m/(m+1)$ exactly when $\rho\ge mh/(mh+\lfloor s/2\rfloor)$. At this rate use a single progression of step $h$ starting at $\lfloor s/2\rfloor$ in the construction on page 2. The largest masked fractions in the two bit classes occur at the endpoints, so both caps hold.
+
+Conversely, saturation forces every used set to have $m+1$ members. Let $a_*$ be the largest start after including reflections. Every start is at most $s<h$. Thus total $a_*$ always starts a set and hides at least $mh$ zeros. The largest total $b_*\ge a_*+mh$ always hides at least $b_*-a_*$ ones. Hence $\rho\ge mh/(N-a_*)$ and $\rho\ge 1-a_*/b_*\ge mh/(mh+a_*)$. Taking the larger gives the threshold.\proofstop\par\endgroup
+\newpage
+\sect{5. Exact profiles on two small populations}
+\lead{Dependence on the rate.} Every determinant on page 1 is a polynomial of degree at most $N$ in $\rho$, since the first row is constant. The same holds for the numerator and denominator of each candidate risk. Feasibility and comparisons involve only finitely many polynomial signs, giving finitely many rational pieces after discarding identically zero tests. Breakpoints can be algebraic.
+
+To see continuity, let $0\le p<r\le1$. A masking law at rate $r$ mixed with full revelation, using that law with probability $p/r$, is admissible at $p$. For each fixed rule its worst risk at $p$ is at least $p/r$ times its worst risk at $r$. Taking infima gives $(p/r)R(r)\le R(p)\le R(r)$. At zero, $R(p)\le Np$ by reporting the exact sum when no bit is hidden.
+
+\lead{Seven pieces for five bits.} Write $p=\rho$, $\alpha=(15-\sqrt{65})/16$ and $\beta=(3+\sqrt{249})/20$. The following are the exact values at $N=5,h=2$, including endpoints by continuity.
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular*}{0.96\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Range of $p$}&\textbf{Risk}&\textbf{Probe}\\
+\midrule
+$[0,2/5]$ & $50p/43$ & $1/5$\\
+$[2/5,\alpha]$ & $2p(5p-3)/(8p^2-3)$ & $5/12$\\
+$[\alpha,1/2]$ & $2p(5p^2-7p+8)/(7p^2+3p+8)$ & $9/20$\\
+$[1/2,2/3]$ & $(3p+10)/(26-7p)$ & $3/5$\\
+$[2/3,4/5]$ & $(9p-4)/(27p-10p^2-10)$ & $7/10$\\
+$[4/5,\beta]$ & $2p(p+1)(5p-6)/[3(7p^2-7p-2)]$ & $9/10$\\
+$[\beta,1]$ & $(p+1)/(p+2)$ & $19/20$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{A point certificate.} At $p=3/5$ take $y$ supported on $(0,2),(0,2,5),(1,3),(0,2,4)$ with respective masses $(21,4,20,5)/50$ and take $u=(1/5,3/8,0,1/40,0)$. Substitution gives matching objectives $L=109/50$, so $R=59/109$. The simple interpolated upper bound of Theorem 2 is $7/12$ here.
+
+\lead{Three bits.} At $N=3,h=1$ take breakpoints $0,1/3,1/2,2/3,5/6,1$. In order, the risks are
+\[
+ \frac{3p}{2},\quad \frac{3p(5p+1)}{2(11p-1)},\quad
+ \frac{5p+1}{4(p+1)},\quad \frac{3(2p+3)}{20},\quad
+ \frac{3(2-p)}{2(5-3p)}.
+\]
+The algebraic sign checks in the companion script cover every interior point of the displayed intervals. A probe selects a candidate basis only. Page 7 explains how to verify that it remains optimal.
+\newpage
+\sect{6. Reproducibility and limits}
+\lead{Interval certificates.} For each probe take the basis $A$ found by the pivot rule. Treat $p$ as an indeterminate and multiply $D$ and $\operatorname{adj} A$ by the same sign to make $D$ positive at the probe. Call the signed adjugate $V$ and write $Y=s^TV$, with $s$ the basis rewards. On the entire open interval check
+\[
+ D>0,\qquad V_{*,0}\ge0,\qquad Y_{1:N}\ge0,\qquad
+ Y(1,B(S))^T-D|S|\ge0\quad (S\in\calS).
+\]
+Here the initial coordinate is numbered zero and $1{:}N$ includes all $N$ other coordinates. These are the primal and dual certificates multiplied by $D$. The script \texttt{symbolic.py} isolates real roots of each nonzero polynomial, tests the sign between consecutive roots and excludes zeros of $D$ in the open interval. A zero of a weak inequality is admissible. The risk follows as $1-D/Y_0$. The exact basis lists are in \texttt{symbolic-results.txt}.
+
+\lead{Numerical and exact tests.} The grid contains all $1\le h\le N\le15$ and the rates specified by \texttt{test\_all.py}, including transition points. For nontrivial cases a separate verifier checks both conditional marginal budgets with explicit reflections. It also checks the maximum demand at each possible observation using a recurrence with free endpoints. The labelled game enumerates full vectors and masks separately. The count game groups by the visible, hidden and missing counts. Both comparisons use floating-point linear programming.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\textbf{Test family} & \textbf{Cases}\\
+\midrule
+Exact grid including trivial cases & 2,119\\
+Of these, $N\ge2h$ and $h/N<\rho$ below the saturation threshold & 571\\
+Comparison with the count game & 1,014\\
+Comparison with the fully labelled game & 195\\
+Complete checks of the reporting rule at all observations & 445\\
+Strict inequality in the interpolation bound & 1,545\\
+Equality in the interpolation bound & 574\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Counts overlap. The largest absolute discrepancy against the two floating-point programs was below $1.3\times10^{-14}$. Larger isolated exact checks include $R(40,7,1/2)=1347471477/1840253618$ and $R(100,33,3/5)=37/59$, using argument order $N,h,\rho$.
+
+\lead{Scope.} Theorem 1 is a finite formula and an exact algorithm. The number and location of the rational pieces depend on $N,h$. The number of pivots can depend on the instance. The proofs are supplied for scrutiny. The tests do not establish novelty, universal correctness or machine verification in a proof assistant.
+\newpage
+\sect{7. The linear branch and its certificate}
+\lead{Source.} Sections 7--8 give the small-rate argument from the \href{https://gist.github.com/vkascheev/81b0db54abb8d22290d2f3d5deea4092}{original note}, in the notation used below. Write $D=N/h$, $m=\lfloor D\rfloor$, $r=N-mh$, $a=\lfloor r/2\rfloor/h$, $b=\lceil r/2\rceil/h$. Let $x_i=a+i$ for $0\le i\le m$. Choose positive weights
+\[
+ \sum_{i=0}^m w_i=1,\qquad \frac{w_{i+1}}{w_i}=\frac{D-x_i}{x_{i+1}}.
+\]
+\bx{\lead{Proposition 4.} For $1\le h\le N$ and $0\le\rho\le1/D$,
+\[
+ R=\rho C,\qquad C=\sum_{i<m}w_i(D-x_i)=\frac{D-aw_0-bw_m}{2}.
+\]
+The coefficient and all the prices below take $O(N)$ arithmetic operations.}
+\lead{Lower bound.} Choose total $hx_i$ with probability $w_i$, and a uniform labelled vector of that weight. At this total use disjoint events. Hide $h$ uniform zeros with probability $\rho(D-x_i)$ if $i<m$, or $h$ uniform ones with probability $\rho x_i$ if $i>0$. Otherwise reveal all bits, also doing so on unsupported vectors. The probabilities fit and each coordinate meets its cap. Two events on opposite sides of an edge have equal joint mass and identical observation laws by permutation symmetry. A report misses at least one of the two totals. Summing the mass of one side per edge gives $\rho C$. Counting both sides gives the second expression for $C$.
+
+\lead{Centering.} Work on the grid of spacing $e=1/h$. Any unit-step progression $u+i$, $0\le i\le l$, has end distances $u,v$ with $u+v=D-l$. Use the same ratio rule with this progression. Its coefficient $V$ has the same endpoint formula. We show $V\le C$. A singleton gives zero. For $l\ge1$ write $u=t+d,v=t-d$, reversing the order if needed so $d\ge0$. Put
+\[
+ P_j(x)=\prod_{q=l-j+1}^l(x+q),\quad W_i=P_{l-i}(u)P_i(v),\quad H(x)=xP_l(x).
+\]
+These $W_i$ have the required ratios. The endpoint penalty is $[H(u)+H(v)]/\sum_iW_i$. For $i\le l/2$ the pair $W_i+W_{l-i}$ equals $P_i(u)P_i(v)[G_i(u)+G_i(v)]$ with $G_i(x)=\prod_{q=i+1}^{l-i}(x+q)$. Halve the middle pair when $2i=l$. The factor $P_i(u)P_i(v)$ decreases weakly in $d$. To pass from $G_i$ to $H$, add factors $x+c$, leaving $x$ until last. Each addition multiplies the two-point sum of the current product $G$ by
+\[
+ t+c+d\,\frac{G(u)-G(v)}{G(u)+G(v)},
+\]
+nondecreasing in $d$. Thus the penalty is minimized at the most centered placement. A zero numerator forces $u=v=0$.
+\newpage
+\sect{8. Prices at every separation}
+Increasing the centered length by one step weakly reduces both end distances, with the smaller on the left. The left mass decreases since the old ratios $w_i/w_0=\prod_{j=1}^i(D-u-j+1)/(u+j)$ increase weakly and a term is added to $1/w_0$. Reflect for the right mass. Thus the longest centered progression maximizes $V$, and $D/2-1/4\le C\le D/2$ since $a,b\le1/2$.
+
+\lead{Recursion.} Set $f(s)=1$ at negative grid points. For $0\le s\le D-1$ set
+\[
+ f(s)=\frac{C-s+s f(s-1)}{D-s}.
+\]
+Then $f(s)+f(D-1-s)\ge1$. Indeed, take the maximal unit-step progression through $s,s+1$. Sum $C=(D-x)f(x)+x[1-f(x-1)]$ against its weights to the left, including $s$, and the reflected identity at $D-x$ on the right. The exterior terms vanish. By the ratios, each internal edge contributes its term in $V$ except the join. Hence $C-V=w_i(D-s)[f(s)+f(D-1-s)-1]$ where $x_i=s$ on this progression.
+
+\lead{Increments.} Let $p=(D-1)/2$. For $0\le s\le p$ one has $1/4\le f(s)\le3/4$. For $s<1$ use $f(s)=C/(D-s)$ and $D\ge1+2s$. Otherwise substitute the inductive bounds into the recursion using $D-2s\ge1$. For adjacent grid points $0\le x<y\le D-1$ with $x<p$, one has $D\ge1+x+y$. If $y<1$, the increment divided by $e$ is $C/[(D-x)(D-y)]\le1/2$. Otherwise $D\ge2y$ and the same upper estimate gives $f(y)\le3/4$. Now
+\[
+ (D-x)(f(y)-f(x))=e(f(y)+f(y-1)-1)+x(f(y-1)-f(x-1)).
+\]
+The last difference is at most $e/2$ by induction, and nonpositive at $y=1$. Thus the increment is at most $e/2$.
+
+\lead{Reflection and coverage.} Set $B(s)=f(s)$ below $p$, $1/2$ at $p$, $1-f(D-1-s)$ above $p$ through $D-1$, and zero thereafter. On $[0,D-1]$, $B\le f$, its values lie in $[1/4,3/4]$, and each increase is at most $e/2$, including at the join by $B\le f$ and reflection. Put $A(s)=B(D-s)$. Then $(D-s)B(s)+sA(s)\le C$. By symmetry take $s\le D/2$, where either both prices vanish for $s>D-1$, or $A(s)=1-f(s-1)$. For $y-x=1+q\ge1$,
+\[
+ B(x)+A(y)=1-B(y-1)+B(x)\ge1-\min(q/2,1/2)\ge1/(1+q).
+\]
+For $z$ visible ones and $t$ hidden bits assign demand $[1-(z+t-k)B(k/h)/h-(k-z)A(k/h)/h]_+$ to total $k$. On a separated set discard zero terms. Every adjacent gap times the corresponding two prices pays at least one, without reusing any cost. The remaining demands sum to at most one. Page 3 gives a rule, and the budget bounds expected failure by $\rho C$.\proofstop
+\newpage
+\sect{9. A sharp limit on guaranteed coverage}
+\bx{\lead{Theorem 5.} If $N\ge2h$ and $\rho N\ge h$, the optimal worst-case success probability satisfies
+\[
+                         1-R<\frac6{11}.
+\]
+The supremum is $6/11$, even for the strict condition $\rho N>h$.}
+
+\lead{Proof.} Risk is nondecreasing in $\rho$. At $\rho=h/N$, Proposition 4 gives
+\[
+       1-R=\frac12+\frac{aw_0+bw_m}{2D}.
+\]
+If $m\ge3$, then $w_1\ge2w_0$ and $w_{m-1}\ge2w_m$. The two interior indices differ, so $w_0+w_m\le1/3$. Success is at most $1/2+1/(12D)\le19/36<6/11$.
+
+For $m=2$ the three unnormalized weights are
+\[
+ A=(1+a)(2+a),\quad B=(2+a)(2+b),\quad C_*=(1+b)(2+b).
+\]
+Write $s=a+b<1$, $W=A+B+C_*$ and $P=aA+bC_*$. Direct expansion gives
+\[
+ DW-11P=(2+s)\big[10s(1-s)+8(1-2a)(1-2b)\big]>0 .
+\]
+Indeed $a,b\le1/2$ and the first term is positive unless $s=0$, when the second is positive. Thus $1-R=1/2+P/(2DW)<6/11$.
+
+For $N=3h-2$ with even $h\ge2$, the remainder is $h-2$ and both $a$ and $b$ equal $(h-2)/(2h)$. At $\rho=h/N$ the success probability is $(6h-4)/(11h-6)$, tending to $6/11$. Right continuity at each fixed $N,h$ gives the same supremum for $\rho N>h$.\proofstop
+
+\lead{Design implication.} For $N\ge2h$ and desired coverage $\gamma\in[6/11,1]$, a worst-case guarantee of at least $\gamma$ is possible exactly when
+\[
+                         \rho\le\frac{1-\gamma}{C}.
+\]
+The linear branch already determines this entire part of the inverse problem. The other branches quantify what can still be guaranteed under weaker assumptions on observation.
+
+\lead{Example.} For $N=952,h=113$, Proposition 4 gives $C=2322980409344/551604326747$. At an individual cap of $5\%$, guaranteed coverage is $78.9434\%$. At the transition $113/952$ it is $50.0127\%$. A $95\%$ guarantee needs a cap of at most about $1.1873\%$. These are worst-case probabilities. A hard limit of 47 missing entries would instead permit certain success by taking the midpoint of the feasible totals.
+\ifdefined\CoreOnly\else
+\newpage
+\sect{10. A common limit across resolutions}
+Write $D=N/h$ and $L_{N,h}=1/(1-R)$ at a fixed rate $0<\rho\le1$. Assume $1\le h\le N$. Set $c=2/\rho-1$. The result applies even if the tolerance grows with $N$.
+
+\bx{\lead{Theorem 6.} There is a constant $\lambda(\rho)>0$ such that
+\[
+ \lambda(\rho)(D-1/h)\le L_{N,h}\le\lambda(\rho)(D+c),
+ \qquad
+ \lim_{D\to\infty}D(1-R)=\frac1{\lambda(\rho)} .
+\]
+Moreover $\lambda(\rho)\le\rho$, with equality exactly when $1/\rho$ is an integer.}
+
+\lead{A transfer between finite games.} Use the distribution $y$ on sets from page 2, including the random reflection but before size biasing. Normalize totals by $h$, so the points have spacing at least one. For each point $x$ of positive inclusion probability, write $a,b$ for the random extremes of its set. Feasibility is exactly
+\[
+ \E[x-a\mid x\in S]\le\rho x,\qquad
+ \E[b-x\mid x\in S]\le\rho(D-x).
+\]
+More generally, any law satisfying these two inequalities works, since it can be averaged with its reflection. Its objective is the mean set size.
+
+Let a destination have parameters $N',h'$, $D'=N'/h'$, and $E=(N'-1)/h'>0$. Put $p=1/\rho-1$ and $v=E/(D+2p+1)$. Replace each point $x$ by the half-open interval $v[x+p,x+p+1)$. These intervals are disjoint and contained in $[0,E]$. Intersect their union with $\mathbb Z+U$ for a common independent $U$ uniform on $[0,1)$. Map each retained point $t$ to the integer total $k'=\lceil h't\rceil$. This gives spacing at least $h'$ and preserves all distances after normalization by $h'$.
+
+Fix the phase and a retained lattice point $t=v(x+p+e)$, $0\le e<1$. Condition also on the source $x$, which is unique within a set. At fixed phase and lattice point, the event that a given eligible $x$ produces it is exactly $x\in S$. The distance to the first selected lattice point is bounded by $v(x-a+e)$ since that point is at least $v(a+p)$. On the right it is at most $v(b-x+1-e)$. The two conditional mean distances are therefore bounded by
+\[
+ v(\rho x+e)\le\rho t,\qquad v(\rho(D-x)+1-e)\le\rho(E-t).
+\]
+Both inequalities use $\rho p=1-\rho$ and $0\le e\le1$. Rounding leaves at least $t$ and $E-t$ units of capacity on the two sides since $k'/h'\ge t$ and $D'-k'/h'\ge E-t$. Averaging proves both conditional inequalities.
+
+The expected number retained is $vL_{N,h}$ by integrating over the phase. Discarding empty outputs and renormalizing preserves the constraints and can only raise this mean. Thus $L_{N',h'}\ge v L_{N,h}$. For $E=0$ the inequality is trivial.
+\newpage
+\sect{11. When does the leading bound persist?}
+\lead{Limit.} Put $\lambda=\sup_{N,h}L_{N,h}/(D+c)$, with $1\le h\le N$. Taking the supremum over sources in the transfer inequality proves the lower bound in Theorem 6. The upper bound follows from the definition. The constant is positive, and $L\le1+\rho D$ by page 4, giving $\lambda\le\rho$. Hence $|L-\lambda D|\le 2-\rho$ for every $N,h$. Any finite game with $N>1$ brackets $\lambda$ between $L/(D+c)$ and $L/(D-1/h)$.
+
+If $\rho=1/q$ with positive integer $q$, take $h=1$ and $N$ a growing multiple of $q$. Theorem 2 gives $L=1+\rho N$ and $\lambda=\rho$.
+
+\lead{Necessity.} Suppose $\lambda=\rho$. Along any sequence $D\to\infty$, use the oriented optimal law on sets before size biasing. Write $s=|S|$, $W=(b-a)/N$ using integer totals and $V=s/D$. From the summed caps and the gaps between points,
+\[
+             \E[s(s-1)]/D\le \E[sW]\le\rho\,\E s.
+\]
+Since $\E V=L/D\to\rho$, this gives $V\to\rho$ in mean square. Size biasing multiplies probabilities by $V/\E V$, uniformly bounded along the tail. Under that law $V\to\rho$ in mean, $W\ge V-1/D$ and $\E W\le\rho$, so $W\to\rho$ in mean as well.
+
+Take a weakly converging subsequence of the normalized starts $a/N$ under size biasing, with limit $A$. Use a uniform $T$ on $[0,1)$ independent of the set to select the element $K$ at zero-based rank $\lfloor sT\rfloor$. Then $Y=(K-a)/N$ differs from $\lfloor sT\rfloor/D$ by at most $W-(s-1)/D$. Consequently
+\[
+             (a/N,Y,X=K/N)\ \Longrightarrow\ (A,U,A+U),
+             \qquad U=\rho T\ \text{independent of } A.
+\]
+The two conditional slacks $\rho X-\E[Y\mid X]$ and $\rho(1-X)-\E[W-Y\mid X]$ are nonnegative and their expectations sum to $\rho-\E W\to0$. Test the first against $e^{zX}$ for fixed complex $z$ and pass to the limit. Writing $G(z)=\E e^{z(A+U)}$ and $H(z)=\E e^{zU}=(e^{\rho z}-1)/(\rho z)$ gives
+\[
+                         \rho G'H=GH'.
+\]
+Indeed $\E[Ue^{z(A+U)}]=\E[e^{zA}]H'(z)=\rho G'(z)$ and $G(z)=\E[e^{zA}]H(z)$. These functions are entire with value one at zero. At the simple zero $2\pi i/\rho$ of $H$, the identity forces a zero of $G$ of order $d$ satisfying $\rho d=1$, by comparing the first nonzero coefficients. Thus $1/\rho$ is integral.\proofstop
+
+\smallskip
+\begingroup\small\lead{Rigidity.} For $\rho=1/q$, the identity gives $G=H^q$ near zero and hence everywhere. Every such limiting total is a sum of $q$ independent uniforms on $[0,1/q]$. This conclusion concerns optimal set mixtures under size biasing.\par\endgroup
+\newpage
+\sect{12. Bounds usable without a large program}
+\lead{A finite comparison.} Write $b=\lfloor1/\rho\rfloor$, $r=1-b\rho$, $Q=b\sqrt{\rho}+\sqrt r$. For every $D=N/h\ge1$,
+\[
+ \frac{1}{1+\rho D}\le 1-R<\frac{Q^2}{D},
+ \qquad \frac{1}{Q^2}\le\lambda(\rho)\le\rho.
+\]
+The first lower bound follows from Theorem 2 by convexity. For the upper bound take $b$ probabilities equal to $\rho$ and, if positive, one probability $r$. Denote them by $p_i$ and set $l_i=\lfloor D\sqrt{p_i}/Q\rfloor$. Draw independent summands uniform on $0,h,\ldots,l_i h$. Their sum is $K$, with maximal possible value at most $N$.
+
+Select summand $i$ with probability $p_i$, independently of all values. As on page 4, apply the permutation construction with start equal to the sum of the others and span $l_i h$. Conditional on the summands, the expected numbers of hidden ones and zeros are bounded by $\rho K$ and $\rho(N-K)$, respectively. The vector conditional on the summands is uniform at total $K$. Hence these are valid per-vector caps. Even with the other summands, index and ordering revealed, success is at most
+\[
+                 \sum_i\frac{p_i}{l_i+1}<\sum_i\frac{Q\sqrt{p_i}}D=\frac{Q^2}D.
+\]
+Passing to the limit gives the asserted bracket. With $u=r/\rho\in[0,1)$,
+\[
+        \rho Q^2=(1+\rho(\sqrt u-u))^2\le(1+\rho/4)^2.
+\]
+Thus when $\rho\to0$ but $\rho D\to\infty$, one has $\rho D(1-R)\to1$. At fixed nonreciprocal rates, the limit of this product is strictly larger than one by Theorem 6.
+
+\bx{\lead{Finite computation.} For any integer $m>1$, solve just the game $(m,1)$ at the desired rate. With $c=2/\rho-1$ the result certifies
+\[
+ \frac{(D-1/h)L_{m,1}}{m+c}\le L_{N,h}\le
+ \frac{(D+c)L_{m,1}}{m-1}.
+\]
+This follows by applying the transfer in both directions. For fixed $\rho$ the ratio tends to one as both $D$ and $m$ tend to infinity. It is at most $1+\epsilon$ if $D,m\ge 1+(2/\rho)/(\sqrt{1+\epsilon}-1)$ for $\epsilon>0$.}
+
+\lead{Rare missingness.} Let $J(t)$ interpolate $1/(j+1)$ at nonnegative integers $j$, and put $q=\lceil1/\rho\rceil$. Then
+\[
+ J(\rho D)\le1-R\le J(\lfloor D\rfloor/q)\le J(\rho D)+\rho .
+\]
+For the upper bound select uniformly among $q$ summands with lengths in steps of $h$ summing to $\lfloor D\rfloor$ and differing by at most one. The same construction applies since $1/q\le\rho$. For $s=\lfloor D\rfloor/q$, $j=\lfloor s\rfloor$, we have $0\le\rho D-s\le\rho(1+s)$, and the largest absolute slope from $s$ onwards is $1/[(j+1)(j+2)]$. Thus if $\rho\to0$ and $\rho D\to t<\infty$, success converges to $J(t)$.
+
+The bounds concern values. Computing an attaining rule can require a larger program.
+\newpage
+\sect{13. Unequal weights and observation rates}
+\lead{Model.} Split the labelled bits into $d$ known groups of sizes $n_g$. Write $k=(k_g)$ for the counts of ones, $k\in\mathcal K=\prod_g\{0,\dots,n_g\}$. The real target $T(k)$ is arbitrary. For each full vector a coordinate in group $g$ with bit $b\in\{0,1\}$ may be hidden with probability at most $p_{gb}(k)\in[0,1]$. Other assumptions on masking, reporting and tolerance are unchanged.
+
+\lead{Separated sets.} Take all nonempty $S\subseteq\mathcal K$ with target values pairwise more than $2\delta$ apart. Let $a_g(S),b_g(S)$ be the coordinatewise minima and maxima over $S$. For $k\in S$ define
+\begin{align*}
+ B_{kg0}(S)&=b_g(S)-k_g-p_{g0}(k)(n_g-k_g),\\
+ B_{kg1}(S)&=k_g-a_g(S)-p_{g1}(k)k_g.
+\end{align*}
+All rows for $k\notin S$ are zero. Put $P=|\mathcal K|$.
+
+\bx{\lead{Theorem 7.} The exact risk for this experiment is
+\[
+ R=1-\frac1L,\qquad
+ L=\max_{y\ge0,\,\sum y_S=1,\,By\le0}\ \sum_S |S|y_S .
+\]
+At most $1+2dP$ sets suffice. For fixed $d$ the value can be expressed by a linear program of polynomial size in $N=\sum_g n_g$.}
+
+\lead{Masking construction.} Select a set with probability $|S|y_S/L$, then a uniform member $k$. Use a separate uniform ordering in each group, independent of $S,k$. In group $g$ set the first $k_g$ entries to one and hide positions $a_g+1,\ldots,b_g$. For each $k$ the full labelled vector is uniform on its count class independently of which compatible set was used. Thus, given that vector, conditional weights on those sets are proportional to $y_S$. Each individual cap follows by dividing the relevant summed row by the bit-class size and the total conditional weight. Absent classes impose no constraint. Reveal all on unsupported vectors. Even given the set and orderings, at most one target can be covered by a report. Hence success is at most $1/L$ on average.
+
+\lead{Reporting construction.} The dual gives nonnegative multipliers $u$ with $|S|-u^TB(S)\le L$. For observed counts of visible ones $a_g$ and $b_g=n_g$ minus the visible zeros, the possible count vectors form a box $[a,b]$. For each such $k$, use the two displayed costs above with these observed bounds, multiply by the respective $u_{kg0},u_{kg1}$ and sum over all groups to obtain $c_k$. Use demands $d_k=[1-c_k]_+/L$.
+\newpage
+\sect{14. Constructive reduction by groups}
+Every separated subset has total demand at most one. Discard zero demands and shrink the observation box to the remaining coordinatewise extremes. This can only lower charges, and the dual inequality applies to the surviving subset. Empty subsets cost zero.
+
+Sort compatible states as $k_1,\ldots,k_s$ in increasing target order, breaking ties arbitrarily. Write $t_i=T(k_i)$ and let $p(i)$ be the largest earlier index with $t_{p(i)}<t_i-2\delta$, using zero if absent. With $F_0=0$ set
+\[
+                       F_i=\max(F_{i-1},F_{p(i)}+d_{k_i}).
+\]
+This is the maximum demand of a separated subset of the first $i$ states. Thus $F_s\le1$. Assign probability $F_i-F_{i-1}$ to report $t_i+\delta$, with the remainder on the first report. At state $k_i$ this covers with probability at least $F_i-F_{p(i)}\ge d_{k_i}$. Every cap holds conditional on the full vector, giving $\E c_k\le0$ there. Hence success is at least $1/L$. The support bound follows by adding slacks and taking a basic feasible solution.\proofstop
+
+\lead{A polynomial formulation.} For each integer box $I=[a,b]\subseteq\mathcal K$ use a nonnegative $z_I$, with $\sum_I z_I=1$. For $k\in I$ introduce $f_{I,k}\ge0$. Use the following constraints and maximize $\sum_{I,k} f_{I,k}$.
+\begin{itemize}\setlength\itemsep{2pt}
+\item For every row $k,g,b'$ sum the corresponding observed-box cost defined in Section 13 times $f_{I,k}$ over $I\ni k$, and require this sum to be nonpositive.
+\item For every box and every $v\in T(I)$ impose
+\[
+               \sum_{k\in I:\ v\le T(k)\le v+2\delta} f_{I,k}\le z_I .
+\]
+\end{itemize}
+Each set of the first program contributes its mass to its bounding box and to the members therein. Conversely, within each box with $z_I>0$, place intervals of lengths $f_{I,k}/z_I$ consecutively on the real line in target order. Draw a uniform point modulo one and retain states whose half-open intervals contain a translate of that point by an integer. Every length is at most one. Any conflicting pair and all intervening states have total length at most one. Thus the retained set is separated and has the prescribed inclusion probabilities. Choose boxes with probabilities $z_I$, shrink each retained set to its actual bounding box, and replace any empty selection by a singleton with nonpositive costs. This gives a feasible set law of at least the stated objective, proving equality.
+
+There are at most $P^2$ boxes and $O(P^3+dP)$ variables and inequalities in total. Taking one group per coordinate allows arbitrary real targets on labelled vectors but may be exponential. The general grouped program can have a different value from the unit-weight formula.
+\newpage
+\sect{15. What private randomization buys}
+\lead{Setting.} Return to the binary total with a common cap. Let $R_{\rm det}$ denote the risk if the rule must be deterministic. Let $R_{\rm count}$ additionally require invariance to relabelling, so the rule sees only the counts of visible ones and missing entries.
+
+\bx{\lead{Theorem 8.} When $h=1$,
+\[
+ R_{\rm det}=\min\{1,\rho\lceil N/2\rceil\}.
+\]
+For every $h$ dividing $N$, including $h=1$,
+\[
+ R_{\rm count}=\min\{1,\rho N/h\}.
+\]}
+
+\lead{Labelled lower bound for $h=1$.} Join binary vectors differing at a single position. Hiding the differing bit gives the same observation at both ends of an edge and the totals differ by one. A deterministic report must fail at one or both ends. There are $N2^{N-1}$ edges, so some vector has at least $\lceil N/2\rceil$ distinct one-bit masks causing failure. Assign mass up to $\rho$ to each of those masks as disjoint events, until reaching total mass one or exhausting them. Reveal everything otherwise.
+
+\lead{Attainment.} Pair the labels in advance. For each pair $(x,y)$, if only $x$ is missing guess $x=y$, and if only $y$ is missing guess $y=1-x$. Fill two missing entries with zeros. Guess zero on a missing unpaired bit. Report the sum. At every fixed vector mark the first entry of each unequal pair and the second of each equal pair. Mark the unpaired bit if it is one. If the mask avoids all marks, every guessed bit is correct. A union bound proves the first formula. The rule uses the labels to decide how to complete a partially visible pair.
+
+\lead{Invariant rules.} Write $N=mh$. For each edge from $ih$ to $(i+1)h$, the same two observed counts arise by hiding $h$ zeros below or $h$ ones above. Direct each edge to a failing end, choosing either if both fail. Some vertex has all its incident edges pointing inwards, since this is a finite path. At its total $k$ every available pure mask of $h$ zeros or $h$ ones fails by invariance. Use disjoint events of respective probabilities up to $\rho(N-k)/h$ and $\rho k/h$, truncating their sum at one. Choose masks uniformly within each class. This realizes the claimed lower bound, including at an endpoint. Conversely, returning the midpoint of the compatible totals is correct for fewer than $h$ missing entries. Markov's inequality proves the upper bound.\proofstop
+
+\lead{Consequence.} For even $N$, $h=1$ and $0<\rho N\le1$, private randomness gives no improvement over the labelled deterministic optimum. Requiring a deterministic rule to ignore labels doubles its worst-case failure probability. Symmetry reduction for randomized rules cannot automatically be used for deterministic rules.
+\newpage
+\sect{16. Deterministic rules for general targets}
+One can compute the deterministic risk even when $h$ does not divide $N$. The following description applies to a real target $T(x)$ on labelled binary vectors with the common cap $\rho$. Write $\Delta(x,y)$ for the coordinates where $x,y$ disagree. Call two vectors incompatible if $|T(x)-T(y)|>2\delta$.
+
+\bx{\lead{Proposition 9.} Choose numbers $c_{xi}\in[0,1]$ to minimize $B=\max_x\sum_i c_{xi}$ subject to the following requirement on every incompatible pair,
+\[
+ \max\left\{\sum_{i\in\Delta(x,y)} c_{xi},
+             \sum_{i\in\Delta(x,y)} c_{yi}\right\}\ge1 .
+\]
+Writing $B_*$ for the minimum, $R_{\rm det}=\min\{1,\rho B_*\}$.}
+
+\lead{From charges to a rule.} On seeing a mask $M$, retain the completions $x$ with $\sum_{i\in M}c_{xi}<1$. Any two retained completions agree outside $M$, so their differing positions are a subset of $M$. The constraint makes their targets compatible. Report the midpoint of the extreme retained values or zero if none survive. At each full vector failure implies charges of at least one, with expectation at most $\rho B$.
+
+\lead{From a rule to charges.} It suffices to treat positive $\rho$ and a deterministic rule with worst-case risk strictly below one. At each vector $x$ let $\mathcal B_x$ be its family of failing masks. The empty mask cannot fail. The largest probability of failure at $x$ equals $\min(1,\rho v_x)$ where
+\[
+ v_x=\max\left\{\sum_{M\in\mathcal B_x} t_M:\ t_M\ge0,\quad
+                 \sum_{M\ni i}t_M\le1\quad\text{for every }i\right\}.
+\]
+To see this, scale failing probabilities by $1/\rho$ in one direction. In the other, multiply an optimum by $\rho$, scaling down to one if needed, and assign any residual to full revelation. By finite linear programming duality $v_x$ is the least sum of nonnegative charges covering each failing mask to at least one. Truncation at one is harmless. Every incompatible pair has at least one failing endpoint at the mask $\Delta(x,y)$, giving the required constraint. Thus $B_*\le\max_x v_x$, as needed. At zero rate full revelation suffices.\proofstop
+
+\lead{Universal comparison.} For any real target, $R\le R_{\rm det}\le\min(1,2R)$. Take a median of the random report for each observation. Whenever this median fails, at least half the randomized reports must fail. The factor two is attained for one bit with $h=1$ and $\rho>0$. The disjunction in Proposition 9 can be resolved by choosing one charged endpoint per incompatible pair and solving a linear program for each choice. This is a finite description with potentially very high cost.
+\fi
+\newpage
+\sect{Related work and provenance}
+\lead{What is specialized here.} Write a state of the count game as the triple $(z,t,k)$ of visible ones, missing entries and total. After averaging over permutations, the two moment inequalities per total $i$ use functions
+\[
+ \ind_{\{k=i\}}(k-z-\rho i),\qquad
+ \ind_{\{k=i\}}(t-k+z-\rho(N-i)).
+\]
+Their expectations must be nonpositive. Conversely one can distribute the mass of each triple uniformly over compatible labelled configurations, giving the conditional bounds for each bit class. At $h=1$ this is a classification game with zero-one loss. More generally actions are windows, with loss one outside the chosen window.
+
+The moment formulation is closely related to the general minimax classification framework of Mazuelas, Shen and P\'erez [1] and the subset constraints of Mazuelas, Romero and Gr\"unwald [2]. Van Ommen [3] studies incomplete observations when the hidden outcome distribution is known. Ma et al.\ [4] treat contamination of a missingness mechanism. Aronow and Lopatto [5] study design-unbiased estimation and squared error in finite populations. The transform in Theorem 2 is related to [6]. The uniform-noise obstruction in Theorem 6 corresponds to [6, Corollary 4] at signal-to-noise ratio $1/\rho-1$ for $0<\rho<1$. The single-erasure argument in Theorem 8 is a binary hat game [8, Theorem 2]. The paired rule controls simultaneous erasures as well.
+
+The contributions proposed for review are the reduction to separated totals, the realization by labelled masks and estimators, and the analytic equality and boundary results. Minimax duality, basis enumeration and interval scheduling are standard ingredients. We have not established historical priority. The original low-rate argument is credited in [7].
+\ifdefined\CoreOnly\else
+
+\lead{Additional checks.} The accompanying programs check 10,000 boundary cases, 1,089 finite transfers from 99 source games, 216 numerical comparisons of grouped and labelled programs, and 349,524 labelled vector--mask pairs for the deterministic rule. These tests do not certify an asymptotic limit. The general arguments and their assumptions require independent review.
+\fi
+
+\begingroup\small\setlength{\parskip}{4pt}
+\lead{Selected references.} Titles link to source texts or publication records.
+
+[1] S.~Mazuelas, Y.~Shen and A.~P\'erez. \href{https://arxiv.org/abs/2007.05447}{Generalized Maximum Entropy for Supervised Classification}. IEEE Trans.\ Information Theory, 2022, Theorem 2.
+
+[2] S.~Mazuelas, M.~Romero and P.~Gr\"unwald. \href{https://jmlr.org/papers/v24/22-0339.html}{Minimax Risk Classifiers with 0-1 Loss}. JMLR 24, 2023, equations (7)--(8).
+
+[3] T.~van Ommen. \href{https://proceedings.mlr.press/v62/van-ommen17a.html}{Computing Minimax Decisions with Incomplete Observations}. PMLR 62, 2017.
+
+[4] T.~Ma et al. \href{https://arxiv.org/abs/2410.10704}{Estimation beyond Missing (Completely) at Random}. arXiv:2410.10704.
+
+[5] P.~M.~Aronow and P.~Lopatto. \href{https://arxiv.org/abs/2605.20572}{Minimax unbiased estimation for finite populations with bounded outcomes}. arXiv:2605.20572.
+
+[6] E.~Akyol, K.~Viswanatha and K.~Rose. \href{https://arxiv.org/abs/1104.1217}{On Conditions for Linearity of Optimal Estimation}. arXiv:1104.1217.
+
+[7] vkascheev. \href{https://gist.github.com/vkascheev/81b0db54abb8d22290d2f3d5deea4092}{Exact minimax estimation of a binary total under dependent nonresponse}. Public research note, 22 December 2026. AI-assisted development.
+
+[8] S.~Butler, M.~T.~Hajiaghayi, R.~D.~Kleinberg and T.~Leighton. \href{https://www.cs.cornell.edu/~rdk/papers/hats}{Hat Guessing Games}, Theorem 2.
+\par\endgroup
+\end{document}

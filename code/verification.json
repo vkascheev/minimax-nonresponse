@@ -1,0 +1,75 @@
+{
+  "grid_N_max": 15,
+  "stats": {
+    "exact_certificates": 2119,
+    "exhaustive_or_trivial": 613,
+    "comparison_count_lp": 1014,
+    "comparison_labelled_lp": 195,
+    "old_small_rate": 1146,
+    "old_two_window": 1133,
+    "envelope_equality": 574,
+    "all_report_windows": 445,
+    "largest_pivot_count": 353,
+    "largest_support": 16,
+    "in_previously_open_interval": 571,
+    "envelope_strict": 1545,
+    "terminal_branch_or_strict": 142
+  },
+  "max_absolute_LP_error": 1.27675647831893e-14,
+  "separate_cases": [
+    [
+      9,
+      3,
+      "5/8",
+      "33/52"
+    ],
+    [
+      11,
+      3,
+      "5/8",
+      "1117/1680"
+    ],
+    [
+      5,
+      2,
+      "3/5",
+      "59/109"
+    ],
+    [
+      3,
+      1,
+      "2/5",
+      "9/17"
+    ],
+    [
+      7,
+      2,
+      "43/100",
+      "81028279/143404800"
+    ],
+    [
+      40,
+      7,
+      "1/2",
+      "1347471477/1840253618"
+    ],
+    [
+      60,
+      8,
+      "3/5",
+      "791568038002864328/975725894634708147"
+    ],
+    [
+      100,
+      33,
+      "3/5",
+      "37/59"
+    ],
+    [
+      13,
+      14,
+      "2/3",
+      "0"
+    ]
+  ]
+}
